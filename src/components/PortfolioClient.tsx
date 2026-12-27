@@ -22,6 +22,7 @@ import {
   ProjectsLaptops,
   SkillsPhone,
 } from "./SectionRedesigns";
+import { SectionTitle } from "./SectionTitle";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -53,7 +54,6 @@ function TopScrollProgress() {
 }
 
 export function PortfolioClient() {
-  const shouldReduceMotion = useReducedMotion();
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
@@ -78,18 +78,6 @@ export function PortfolioClient() {
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  const vp = { once: false, amount: 0.16 } as const;
-
-  const slideLeft = (delay = 0) =>
-    shouldReduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, x: -32, filter: "blur(5px)" },
-          whileInView: { opacity: 1, x: 0, filter: "blur(0px)" },
-          viewport: vp,
-          transition: { duration: 0.45, delay, ease: "easeOut" as const },
-        };
 
   return (
     <div className="relative min-h-screen bg-void text-ink">
@@ -154,128 +142,74 @@ export function PortfolioClient() {
           downloadResumeLabel={resumeData.buttons.downloadResume}
         />
 
-        {/* 3. ABOUT — Code editor window */}
+        {/* 3. ABOUT */}
         <section
           id="about"
-          className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
+          className="relative scroll-mt-24 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <AboutConstellationBg />
           <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
-            <motion.div {...slideLeft(0)} className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
-                01 / Profile
-              </p>
-              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
-                {resumeData.about.heading}
-              </h2>
-              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-            </motion.div>
-
+            <SectionTitle label="01 / Profile" title={resumeData.about.heading} />
             <AboutEditor />
           </div>
         </section>
 
-        {/* 4. PROJECTS — Alternating laptop mockups */}
+        {/* 4. PROJECTS */}
         <section
           id="projects"
-          className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-24 overflow-x-clip"
+          className="relative scroll-mt-24 min-h-screen flex flex-col justify-center py-16 sm:py-24 overflow-x-clip"
         >
           <ProjectsGridBg />
           <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
-            <motion.div {...slideLeft(0)} className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
-                02 / Work
-              </p>
-              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
-                Projects
-              </h2>
-              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-            </motion.div>
-
+            <SectionTitle label="02 / Work" title="Projects" />
             <ProjectsLaptops />
           </div>
         </section>
 
-        {/* 5. SKILLS — Phone-style app icons in folders */}
+        {/* 5. SKILLS */}
         <section
           id="skills"
-          className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
+          className="relative scroll-mt-24 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <SkillsGalaxyBg />
           <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
-            <motion.div {...slideLeft(0)} className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
-                03 / Capabilities
-              </p>
-              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
-                Skills
-              </h2>
-              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-            </motion.div>
-
+            <SectionTitle label="03 / Capabilities" title="Skills" />
             <SkillsPhone />
           </div>
         </section>
 
-        {/* 6. INTERNSHIP — Company ID card on swinging lanyard */}
+        {/* 6. INTERNSHIP */}
         <section
           id="internship"
-          className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
+          className="relative scroll-mt-24 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <InternshipStreamsBg />
           <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
-            <motion.div {...slideLeft(0)} className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
-                04 / Experience
-              </p>
-              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
-                Internship
-              </h2>
-              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-            </motion.div>
-
+            <SectionTitle label="04 / Experience" title="Internship" />
             <InternshipIdCard />
           </div>
         </section>
 
-        {/* 7. EDUCATION — Metro route line with train */}
+        {/* 7. EDUCATION */}
         <section
           id="education"
-          className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
+          className="relative scroll-mt-24 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <EducationPlanesBg />
           <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
-            <motion.div {...slideLeft(0)} className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
-                05 / Academics
-              </p>
-              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
-                Education
-              </h2>
-              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-            </motion.div>
-
+            <SectionTitle label="05 / Academics" title="Education" />
             <EducationMetro />
           </div>
         </section>
 
-        {/* 8. CONTACT — Chat window with tappable replies */}
+        {/* 8. CONTACT */}
         <footer
           id="contact"
-          className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
+          className="relative scroll-mt-24 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <ContactRipplesBg />
           <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
-            <motion.div {...slideLeft(0)} className="mb-10">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
-                06 / Contact
-              </p>
-              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
-                Contact
-              </h2>
-              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
-            </motion.div>
-
+            <SectionTitle label="06 / Contact" title="Contact" />
             <ContactChat />
           </div>
         </footer>

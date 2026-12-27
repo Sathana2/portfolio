@@ -7,7 +7,6 @@ import {
   Code2,
   Cpu,
   Database,
-  FileCode2,
   GitBranch,
   Globe,
   GraduationCap,
@@ -47,21 +46,7 @@ export function AboutEditor() {
         transition={{ duration: 0.45, ease: "easeOut" }}
         className="glass-card overflow-hidden rounded-2xl border border-white/15"
       >
-        {/* Editor top bar with only about.md tab */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-black/35 px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-full bg-violet/80" />
-            <span className="h-3 w-3 rounded-full bg-blue/80" />
-            <span className="h-3 w-3 rounded-full bg-white/30" />
-          </div>
-
-          <div className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-violet/30 to-blue/30 px-3.5 py-1.5 text-sm font-semibold text-white border border-violet/40">
-            <FileCode2 className="h-4 w-4 text-violet" />
-            <span>about.md</span>
-          </div>
-        </div>
-
-        {/* Editor body */}
+        {/* Text box body */}
         <div className="p-6 sm:p-10">
           <div className="space-y-5">
             {resumeData.about.paragraphs.map((paragraph, idx) => (
