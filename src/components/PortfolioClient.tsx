@@ -16,7 +16,6 @@ import { useEffect, useRef, useState } from "react";
 import { resumeData } from "../../data/resume";
 import { ArchPhoto } from "./ArchPhoto";
 import { CursorGlow } from "./CursorGlow";
-import { HeroName } from "./HeroName";
 import { ProjectCard } from "./ProjectCard";
 import { RibbonIntro } from "./RibbonIntro";
 import { SilkShaderBackground } from "./SilkShaderBackground";
@@ -290,45 +289,76 @@ export function PortfolioClient() {
       </header>
 
       <main className="relative z-10 overflow-x-clip">
-        {/* 2. HERO (keep hero photo and name layout) */}
+        {/* 2. HERO (centered, fits one screen) */}
         <section
           id="hero"
-          className="relative overflow-hidden min-h-[calc(100vh-65px)] lg:h-[calc(100vh-65px)] flex items-center"
+          className="relative overflow-hidden min-h-[calc(100vh-65px)] flex flex-col items-center justify-center py-6 px-5 sm:px-8 text-center"
         >
-          <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14 py-8 lg:py-0 flex flex-col lg:flex-row lg:items-center">
-            <div className="order-1 lg:order-2 w-full lg:w-[52%] lg:absolute lg:right-0 lg:top-0 lg:bottom-0">
-              <ArchPhoto
-                src={resumeData.photo.src}
-                alt={resumeData.photo.alt}
-              />
-            </div>
+          <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center">
+            <ArchPhoto
+              src={resumeData.photo.src}
+              alt={resumeData.photo.alt}
+            />
 
-            <div className="order-2 lg:order-1 w-full lg:w-[48%] lg:pr-6 pt-6 lg:pt-0 flex flex-col items-start relative z-10">
-              <HeroName name={resumeData.name} />
+            <motion.h1
+              initial={
+                shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.48,
+                delay: shouldReduceMotion ? 0 : 1.02,
+                ease: "easeOut",
+              }}
+              className="mt-4 font-bricolage font-extrabold text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-tight name-silk-gradient lg:whitespace-nowrap"
+            >
+              Hi, I&apos;m {resumeData.name}
+            </motion.h1>
 
-              <p className="mt-5 text-[clamp(1.15rem,1.4vw,1.5rem)] leading-[1.7] font-semibold text-muted">
-                {resumeData.headline}
-              </p>
+            <motion.p
+              initial={
+                shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.45,
+                delay: shouldReduceMotion ? 0 : 1.22,
+                ease: "easeOut",
+              }}
+              className="mt-2.5 text-[clamp(1.15rem,1.4vw,1.5rem)] leading-[1.5] font-semibold text-muted"
+            >
+              {resumeData.headline}
+            </motion.p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-blue px-7 py-3.5 text-[1.1rem] font-semibold text-white shadow-[0_12px_30px_rgba(37,99,235,0.38)] transition-opacity hover:opacity-90"
-                >
-                  <span>{resumeData.buttons.viewProjects}</span>
-                  <ArrowDownRight className="h-5 w-5" />
-                </a>
+            <motion.div
+              initial={
+                shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.45,
+                delay: shouldReduceMotion ? 0 : 1.42,
+                ease: "easeOut",
+              }}
+              className="mt-6 flex flex-wrap items-center justify-center gap-4"
+            >
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-blue px-7 py-3 text-[1.05rem] font-semibold text-white shadow-[0_12px_30px_rgba(37,99,235,0.38)] transition-opacity hover:opacity-90"
+              >
+                <span>{resumeData.buttons.viewProjects}</span>
+                <ArrowDownRight className="h-5 w-5" />
+              </a>
 
-                <a
-                  href="/resume.pdf"
-                  download="Sathana_Sri_R_Resume.pdf"
-                  className="glass-card inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[1.1rem] font-semibold text-ink transition-colors hover:border-blue/60"
-                >
-                  <Download className="h-5 w-5 text-violet" />
-                  <span>{resumeData.buttons.downloadResume}</span>
-                </a>
-              </div>
-            </div>
+              <a
+                href="/resume.pdf"
+                download="Sathana_Sri_R_Resume.pdf"
+                className="glass-card inline-flex items-center gap-2 rounded-full px-7 py-3 text-[1.05rem] font-semibold text-ink transition-colors hover:border-blue/60"
+              >
+                <Download className="h-5 w-5 text-violet" />
+                <span>{resumeData.buttons.downloadResume}</span>
+              </a>
+            </motion.div>
           </div>
         </section>
 
