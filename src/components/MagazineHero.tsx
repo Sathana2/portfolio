@@ -18,6 +18,7 @@ interface MagazineHeroProps {
   photoAlt: string;
   viewProjectsLabel: string;
   downloadResumeLabel: string;
+  startAnimation?: boolean;
 }
 
 const GIANT_WORD = "SATHANA";
@@ -29,6 +30,7 @@ export function MagazineHero({
   photoAlt,
   viewProjectsLabel,
   downloadResumeLabel,
+  startAnimation = true,
 }: MagazineHeroProps) {
   const shouldReduceMotion = useReducedMotion();
   const mouseX = useMotionValue(0);
@@ -89,7 +91,11 @@ export function MagazineHero({
                 initial={
                   shouldReduceMotion ? { opacity: 0.45, y: 0 } : { opacity: 0, y: 56 }
                 }
-                animate={{ opacity: 0.45, y: 0 }}
+                animate={
+                  startAnimation
+                    ? { opacity: 0.45, y: 0 }
+                    : { opacity: 0, y: 56 }
+                }
                 transition={{
                   duration: 0.55,
                   delay: shouldReduceMotion ? 0 : idx * 0.05,
@@ -113,7 +119,11 @@ export function MagazineHero({
                 ? { clipPath: "inset(0 0% 0 0)" }
                 : { clipPath: "inset(0 100% 0 0)" }
             }
-            animate={{ clipPath: "inset(0 0% 0 0)" }}
+            animate={
+              startAnimation
+                ? { clipPath: "inset(0 0% 0 0)" }
+                : { clipPath: "inset(0 100% 0 0)" }
+            }
             transition={{
               duration: 2.8,
               delay: shouldReduceMotion ? 0 : 0.45,
@@ -139,7 +149,9 @@ export function MagazineHero({
         initial={
           shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }
         }
-        animate={{ opacity: 1, y: 0 }}
+        animate={
+          startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }
+        }
         transition={{
           duration: 0.65,
           delay: shouldReduceMotion ? 0 : 0.25,
@@ -169,7 +181,9 @@ export function MagazineHero({
           initial={
             shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
           }
-          animate={{ opacity: 1, y: 0 }}
+          animate={
+            startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
+          }
           transition={{
             duration: 0.5,
             delay: shouldReduceMotion ? 0 : 0.55,
@@ -184,7 +198,9 @@ export function MagazineHero({
           initial={
             shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
           }
-          animate={{ opacity: 1, y: 0 }}
+          animate={
+            startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
+          }
           transition={{
             duration: 0.45,
             delay: shouldReduceMotion ? 0 : 0.7,
@@ -199,7 +215,9 @@ export function MagazineHero({
           initial={
             shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
           }
-          animate={{ opacity: 1, y: 0 }}
+          animate={
+            startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }
+          }
           transition={{
             duration: 0.45,
             delay: shouldReduceMotion ? 0 : 0.85,

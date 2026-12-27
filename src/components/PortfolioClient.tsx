@@ -1,11 +1,11 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { resumeData } from "../../data/resume";
+import { ColourBurstIntro } from "./ColourBurstIntro";
 import { CursorGlow } from "./CursorGlow";
 import { MagazineHero } from "./MagazineHero";
-import { RibbonIntro } from "./RibbonIntro";
 import {
   AboutConstellationBg,
   ContactRipplesBg,
@@ -55,6 +55,11 @@ function TopScrollProgress() {
 
 export function PortfolioClient() {
   const [activeSection, setActiveSection] = useState("hero");
+  const [heroReady, setHeroReady] = useState(false);
+
+  const handleIntroComplete = useCallback(() => {
+    setHeroReady(true);
+  }, []);
 
   useEffect(() => {
     const ids = ["hero", ...NAV_ITEMS.map((item) => item.id)];
@@ -82,7 +87,7 @@ export function PortfolioClient() {
   return (
     <div className="relative min-h-screen bg-void text-ink">
       <TopScrollProgress />
-      <RibbonIntro />
+      <ColourBurstIntro onComplete={handleIntroComplete} />
       <CursorGlow />
 
       {/* 1. NAVBAR */}
@@ -140,6 +145,7 @@ export function PortfolioClient() {
           photoAlt={resumeData.photo.alt}
           viewProjectsLabel={resumeData.buttons.viewProjects}
           downloadResumeLabel={resumeData.buttons.downloadResume}
+          startAnimation={heroReady}
         />
 
         {/* 3. ABOUT */}
