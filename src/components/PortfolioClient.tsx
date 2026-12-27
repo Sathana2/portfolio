@@ -16,7 +16,14 @@ import { CursorGlow } from "./CursorGlow";
 import { MagazineHero } from "./MagazineHero";
 import { ProjectCard } from "./ProjectCard";
 import { RibbonIntro } from "./RibbonIntro";
-import { SilkShaderBackground } from "./SilkShaderBackground";
+import {
+  AboutConstellationBg,
+  ContactRipplesBg,
+  EducationPlanesBg,
+  InternshipStreamsBg,
+  ProjectsGridBg,
+  SkillsGalaxyBg,
+} from "./SectionBackgrounds";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -237,7 +244,6 @@ export function PortfolioClient() {
     <div className="relative min-h-screen bg-void text-ink">
       <TopScrollProgress />
       <RibbonIntro />
-      <SilkShaderBackground />
       <CursorGlow />
 
       {/* 1. NAVBAR */}
@@ -300,9 +306,10 @@ export function PortfolioClient() {
         {/* 3. ABOUT */}
         <section
           id="about"
-          className="min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
+          className="relative min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
         >
-          <div className="mx-auto w-[90%] max-w-[1500px]">
+          <AboutConstellationBg />
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
             <div className="flex flex-col lg:flex-row gap-10 lg:gap-12 items-start">
               <div className="w-full lg:w-[35%] space-y-6">
                 <motion.div {...slideLeft(0)}>
@@ -348,9 +355,10 @@ export function PortfolioClient() {
         {/* 4. PROJECTS */}
         <section
           id="projects"
-          className="scroll-mt-20 min-h-[calc(100vh-80px)] flex flex-col justify-center py-12 sm:py-16 overflow-x-clip"
+          className="relative scroll-mt-20 min-h-[calc(100vh-80px)] flex flex-col justify-center py-12 sm:py-16 overflow-x-clip"
         >
-          <div className="mx-auto w-[90%] max-w-[1500px]">
+          <ProjectsGridBg />
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
             <motion.div {...slideLeft(0)}>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
                 02 / Work
@@ -375,9 +383,10 @@ export function PortfolioClient() {
         {/* 5. SKILLS */}
         <section
           id="skills"
-          className="min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
+          className="relative min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
         >
-          <div className="mx-auto w-[90%] max-w-[1500px]">
+          <SkillsGalaxyBg />
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
             <motion.div {...slideLeft(0)}>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
                 03 / Capabilities
@@ -428,9 +437,10 @@ export function PortfolioClient() {
         {/* 6. INTERNSHIP */}
         <section
           id="internship"
-          className="min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
+          className="relative min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
         >
-          <div className="mx-auto w-[90%] max-w-[1500px]">
+          <InternshipStreamsBg />
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
             <motion.div {...slideLeft(0)}>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
                 04 / Experience
@@ -507,9 +517,10 @@ export function PortfolioClient() {
         {/* 7. EDUCATION */}
         <section
           id="education"
-          className="min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
+          className="relative min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
         >
-          <div className="mx-auto w-[90%] max-w-[1500px]">
+          <EducationPlanesBg />
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
             <motion.div {...slideLeft(0)}>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
                 05 / Academics
@@ -557,9 +568,10 @@ export function PortfolioClient() {
         {/* 8. CONTACT */}
         <footer
           id="contact"
-          className="min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
+          className="relative min-h-screen flex flex-col justify-center py-20 sm:py-24 overflow-x-clip"
         >
-          <div className="mx-auto w-[90%] max-w-[1500px]">
+          <ContactRipplesBg />
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1500px]">
             <motion.div {...zoomIn(0)}>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
                 06 / Contact

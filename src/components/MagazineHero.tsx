@@ -60,23 +60,19 @@ export function MagazineHero({
       id="hero"
       className="relative overflow-hidden min-h-[calc(100vh-65px)] lg:h-[calc(100vh-65px)] flex flex-col items-center justify-end pb-8 sm:pb-10 lg:pb-8 pt-6 px-5 sm:px-8 text-center"
     >
-      {/* Far left vertical text (hidden on mobile) */}
-      <span
+      {/* Subtle hero ambient glow blending seamlessly into #05050A */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute left-5 lg:left-7 top-1/2 -translate-y-1/2 rotate-180 text-xs font-semibold tracking-[0.28em] uppercase text-muted/70 select-none z-20"
-        style={{ writingMode: "vertical-rl" }}
-      >
-        PORTFOLIO 2026
-      </span>
-
-      {/* Far right vertical text (hidden on mobile) */}
-      <span
+        className="pointer-events-none absolute inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 50% 42%, rgba(124,58,237,0.18) 0%, rgba(30,58,138,0.14) 45%, rgba(5,5,10,0) 78%)",
+        }}
+      />
+      <div
         aria-hidden="true"
-        className="pointer-events-none hidden md:block absolute right-5 lg:right-7 top-1/2 -translate-y-1/2 text-xs font-semibold tracking-[0.28em] uppercase text-muted/70 select-none z-20"
-        style={{ writingMode: "vertical-rl" }}
-      >
-        NEXT.JS · REACT · MYSQL
-      </span>
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-void to-transparent z-0"
+      />
 
       {/* Giant "SATHANA" behind the photo */}
       <motion.div
