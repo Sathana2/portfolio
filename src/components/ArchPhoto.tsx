@@ -16,7 +16,7 @@ export function ArchPhoto({ src, alt }: ArchPhotoProps) {
       initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex w-full h-[47vh] sm:h-[52vh] lg:h-full items-end lg:items-start justify-center overflow-hidden"
+      className="relative flex w-full h-[45vh] sm:h-[49vh] lg:h-full items-end lg:items-start justify-center overflow-hidden"
     >
       <Image
         src={src}
@@ -25,7 +25,7 @@ export function ArchPhoto({ src, alt }: ArchPhotoProps) {
         height={613}
         priority
         unoptimized
-        className="relative h-full w-auto max-w-none lg:h-[112%] lg:w-auto lg:max-w-none lg:top-[6%] object-contain object-top select-none"
+        className="relative h-full w-auto max-w-none lg:h-[106%] lg:w-auto lg:max-w-none lg:top-[6%] object-contain object-top select-none"
       />
     </motion.div>
   );
