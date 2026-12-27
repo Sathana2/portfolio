@@ -93,16 +93,10 @@ export const resumeData = {
   ],
   education: [
     {
-      degree: "MCA",
-      institution: "Karpagam Academy of Higher Education",
-      period: "2025-2027",
-      grade: "CGPA 8.6",
-    },
-    {
-      degree: "Bachelor of Computer Science",
-      institution: "Gobi Arts and Science College",
-      period: "2022-2025",
-      grade: "78%",
+      degree: "SSLC",
+      institution: "C.K.K Matric Higher Secondary School",
+      period: "2020",
+      grade: "71%",
     },
     {
       degree: "HSC",
@@ -111,10 +105,16 @@ export const resumeData = {
       grade: "73%",
     },
     {
-      degree: "SSLC",
-      institution: "C.K.K Matric Higher Secondary School",
-      period: "2020",
-      grade: "71%",
+      degree: "Bachelor of Computer Science",
+      institution: "Gobi Arts and Science College",
+      period: "2022-2025",
+      grade: "78%",
+    },
+    {
+      degree: "MCA",
+      institution: "Karpagam Academy of Higher Education",
+      period: "2025-2027 (Pursuing)",
+      grade: "CGPA 8.6",
     },
   ],
   languages: ["Tamil", "English"],
