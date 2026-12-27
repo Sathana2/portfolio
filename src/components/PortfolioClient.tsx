@@ -2,10 +2,8 @@
 
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import {
-  ArrowDownRight,
   ArrowUpRight,
   Briefcase,
-  Download,
   GraduationCap,
   Languages,
   Mail,
@@ -14,9 +12,8 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { resumeData } from "../../data/resume";
-import { ArchPhoto } from "./ArchPhoto";
 import { CursorGlow } from "./CursorGlow";
-import { HangingCelestials } from "./HangingCelestials";
+import { MagazineHero } from "./MagazineHero";
 import { ProjectCard } from "./ProjectCard";
 import { RibbonIntro } from "./RibbonIntro";
 import { SilkShaderBackground } from "./SilkShaderBackground";
@@ -290,80 +287,15 @@ export function PortfolioClient() {
       </header>
 
       <main className="relative z-10 overflow-x-clip">
-        {/* 2. HERO (centered, fits one screen) */}
-        <section
-          id="hero"
-          className="relative overflow-hidden min-h-[calc(100vh-65px)] flex flex-col items-center justify-center py-6 px-5 sm:px-8 text-center"
-        >
-          <HangingCelestials />
-
-          <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center">
-            <ArchPhoto
-              src={resumeData.photo.src}
-              alt={resumeData.photo.alt}
-            />
-
-            <motion.h1
-              initial={
-                shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.48,
-                delay: shouldReduceMotion ? 0 : 1.02,
-                ease: "easeOut",
-              }}
-              className="mt-4 font-bricolage font-extrabold text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-tight name-silk-gradient lg:whitespace-nowrap"
-            >
-              Hi, I&apos;m {resumeData.name}
-            </motion.h1>
-
-            <motion.p
-              initial={
-                shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: shouldReduceMotion ? 0 : 1.22,
-                ease: "easeOut",
-              }}
-              className="mt-2.5 text-[clamp(1.15rem,1.4vw,1.5rem)] leading-[1.5] font-semibold text-muted"
-            >
-              {resumeData.headline}
-            </motion.p>
-
-            <motion.div
-              initial={
-                shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: shouldReduceMotion ? 0 : 1.42,
-                ease: "easeOut",
-              }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-4"
-            >
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-blue px-7 py-3 text-[1.05rem] font-semibold text-white shadow-[0_12px_30px_rgba(37,99,235,0.38)] transition-opacity hover:opacity-90"
-              >
-                <span>{resumeData.buttons.viewProjects}</span>
-                <ArrowDownRight className="h-5 w-5" />
-              </a>
-
-              <a
-                href="/resume.pdf"
-                download="Sathana_Sri_R_Resume.pdf"
-                className="glass-card inline-flex items-center gap-2 rounded-full px-7 py-3 text-[1.05rem] font-semibold text-ink transition-colors hover:border-blue/60"
-              >
-                <Download className="h-5 w-5 text-violet" />
-                <span>{resumeData.buttons.downloadResume}</span>
-              </a>
-            </motion.div>
-          </div>
-        </section>
+        {/* 2. HERO (magazine cover) */}
+        <MagazineHero
+          name={resumeData.name}
+          headline={resumeData.headline}
+          photoSrc={resumeData.photo.src}
+          photoAlt={resumeData.photo.alt}
+          viewProjectsLabel={resumeData.buttons.viewProjects}
+          downloadResumeLabel={resumeData.buttons.downloadResume}
+        />
 
         {/* 3. ABOUT */}
         <section
