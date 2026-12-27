@@ -11,124 +11,24 @@ interface ArchPhotoProps {
 
 export function ArchPhoto({ src, alt }: ArchPhotoProps) {
   const shouldReduceMotion = useReducedMotion();
-  const [starsDone, setStarsDone] = useState(false);
+  const [ringsDone, setRingsDone] = useState(false);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
-    const timer = window.setTimeout(() => setStarsDone(true), 1050);
+    const timer = window.setTimeout(() => setRingsDone(true), 2200);
     return () => window.clearTimeout(timer);
   }, [shouldReduceMotion]);
 
   return (
-    <div className="relative mx-auto flex h-[48vh] sm:h-[54vh] lg:h-[62vh] w-full max-w-[460px] items-end justify-center">
-      {/* SVG Star-Trail "X" Intro Animation (removed after finishing) */}
-      {!shouldReduceMotion && !starsDone && (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 400 500"
-          className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
-        >
-          <defs>
-            <linearGradient id="star-trail-a" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#7C3AED" stopOpacity="0" />
-              <stop offset="65%" stopColor="#A78BFA" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
-            </linearGradient>
-            <linearGradient id="star-trail-b" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2563EB" stopOpacity="0" />
-              <stop offset="65%" stopColor="#60A5FA" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#FFFFFF" stopOpacity="1" />
-            </linearGradient>
-            <filter id="star-glow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* Trail 1: Top-Left -> Bottom-Right */}
-          <motion.path
-            d="M 16 16 L 384 484"
-            fill="none"
-            stroke="url(#star-trail-a)"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            filter="url(#star-glow)"
-            initial={{ pathLength: 0, opacity: 0.95 }}
-            animate={{ pathLength: [0, 0.45, 1], opacity: [0.95, 1, 0] }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {/* Trail 2: Top-Right -> Bottom-Left */}
-          <motion.path
-            d="M 384 16 L 16 484"
-            fill="none"
-            stroke="url(#star-trail-b)"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            filter="url(#star-glow)"
-            initial={{ pathLength: 0, opacity: 0.95 }}
-            animate={{ pathLength: [0, 0.45, 1], opacity: [0.95, 1, 0] }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {/* Star 1 flying diagonally */}
-          <motion.circle
-            r="5.5"
-            fill="#FFFFFF"
-            filter="url(#star-glow)"
-            initial={{ cx: 16, cy: 16, opacity: 1, scale: 1 }}
-            animate={{
-              cx: [16, 200, 384],
-              cy: [16, 250, 484],
-              opacity: [1, 1, 0],
-              scale: [0.9, 1.35, 0.4],
-            }}
-            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {/* Star 2 flying diagonally */}
-          <motion.circle
-            r="5.5"
-            fill="#FFFFFF"
-            filter="url(#star-glow)"
-            initial={{ cx: 384, cy: 16, opacity: 1, scale: 1 }}
-            animate={{
-              cx: [384, 200, 16],
-              cy: [16, 250, 484],
-              opacity: [1, 1, 0],
-              scale: [0.9, 1.35, 0.4],
-            }}
-            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          />
-
-          {/* Sparkle burst at crossing point (200, 250) */}
-          <motion.g
-            transform="translate(200, 250)"
-            initial={{ opacity: 0, scale: 0.2 }}
-            animate={{ opacity: [0, 1, 0], scale: [0.2, 1.4, 2.0] }}
-            transition={{ duration: 0.55, delay: 0.26, ease: "easeOut" }}
-          >
-            <path
-              d="M 0 -22 L 4 -4 L 22 0 L 4 4 L 0 22 L -4 4 L -22 0 L -4 -4 Z"
-              fill="#FFFFFF"
-              filter="url(#star-glow)"
-            />
-          </motion.g>
-        </svg>
-      )}
-
-      {/* Photo: smooth zoom + subtle glow, always visible on fallback/reduced-motion */}
+    <div className="relative mx-auto flex h-[48vh] sm:h-[54vh] lg:h-[62vh] w-full max-w-[520px] items-end justify-center">
+      {/* Photo first: no box, no background, no border, no drop-shadow */}
       <motion.div
         initial={
-          shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }
+          shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }
         }
         animate={{ opacity: 1, scale: 1 }}
         transition={{
-          duration: 0.7,
-          delay: shouldReduceMotion ? 0 : 0.48,
+          duration: 0.55,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="relative z-10 flex h-full w-full items-end justify-center"
@@ -145,10 +45,111 @@ export function ArchPhoto({ src, alt }: ArchPhotoProps) {
             maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
             WebkitMaskImage:
               "linear-gradient(to bottom, black 82%, transparent 100%)",
-            filter: "drop-shadow(0 0 28px rgba(124, 58, 237, 0.28))",
           }}
         />
       </motion.div>
+
+      {/* Two curved tilted orbit rings crossing in an X, drawn AFTER photo appears, then fade out */}
+      {!shouldReduceMotion && !ringsDone && (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 520 520"
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible"
+        >
+          <defs>
+            <linearGradient id="orbit-grad-1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#7C3AED" />
+              <stop offset="50%" stopColor="#FFF6D6" />
+              <stop offset="100%" stopColor="#2563EB" />
+            </linearGradient>
+            <linearGradient id="orbit-grad-2" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#2563EB" />
+              <stop offset="50%" stopColor="#FFF6D6" />
+              <stop offset="100%" stopColor="#7C3AED" />
+            </linearGradient>
+          </defs>
+
+          {/* Orbit Ring 1 (tilted -28deg) */}
+          <g transform="translate(260, 270) rotate(-28)">
+            <motion.ellipse
+              cx="0"
+              cy="0"
+              rx="235"
+              ry="78"
+              fill="none"
+              stroke="url(#orbit-grad-1)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{
+                pathLength: [0, 1, 1],
+                opacity: [0, 0.95, 0],
+              }}
+              transition={{
+                duration: 1.45,
+                delay: 0.45,
+                times: [0, 0.78, 1],
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            />
+            <motion.circle
+              r="5"
+              fill="#FFF6D6"
+              initial={{ cx: 235, cy: 0, opacity: 0 }}
+              animate={{
+                cx: [235, 0, -235, 0, 235],
+                cy: [0, 78, 0, -78, 0],
+                opacity: [0, 1, 1, 1, 0],
+              }}
+              transition={{
+                duration: 1.25,
+                delay: 0.45,
+                ease: "easeInOut",
+              }}
+            />
+          </g>
+
+          {/* Orbit Ring 2 (tilted +28deg) */}
+          <g transform="translate(260, 270) rotate(28)">
+            <motion.ellipse
+              cx="0"
+              cy="0"
+              rx="235"
+              ry="78"
+              fill="none"
+              stroke="url(#orbit-grad-2)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{
+                pathLength: [0, 1, 1],
+                opacity: [0, 0.95, 0],
+              }}
+              transition={{
+                duration: 1.45,
+                delay: 0.52,
+                times: [0, 0.78, 1],
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            />
+            <motion.circle
+              r="5"
+              fill="#FFF6D6"
+              initial={{ cx: -235, cy: 0, opacity: 0 }}
+              animate={{
+                cx: [-235, 0, 235, 0, -235],
+                cy: [0, -78, 0, 78, 0],
+                opacity: [0, 1, 1, 1, 0],
+              }}
+              transition={{
+                duration: 1.25,
+                delay: 0.52,
+                ease: "easeInOut",
+              }}
+            />
+          </g>
+        </svg>
+      )}
     </div>
   );
 }

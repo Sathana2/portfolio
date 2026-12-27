@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { resumeData } from "../../data/resume";
 import { ArchPhoto } from "./ArchPhoto";
 import { CursorGlow } from "./CursorGlow";
+import { HangingCelestials } from "./HangingCelestials";
 import { ProjectCard } from "./ProjectCard";
 import { RibbonIntro } from "./RibbonIntro";
 import { SilkShaderBackground } from "./SilkShaderBackground";
@@ -294,7 +295,9 @@ export function PortfolioClient() {
           id="hero"
           className="relative overflow-hidden min-h-[calc(100vh-65px)] flex flex-col items-center justify-center py-6 px-5 sm:px-8 text-center"
         >
-          <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center">
+          <HangingCelestials />
+
+          <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center">
             <ArchPhoto
               src={resumeData.photo.src}
               alt={resumeData.photo.alt}
