@@ -160,14 +160,15 @@ export function PortfolioClient() {
           className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <AboutConstellationBg />
-          <div className="relative z-10 mx-auto w-[90%] max-w-[1160px]">
-            <motion.div {...slideLeft(0)} className="mb-8">
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
+            <motion.div {...slideLeft(0)} className="mb-10">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
                 01 / Profile
               </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4vw,3.5rem)] font-extrabold leading-[1.08] heading-gradient">
+              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
                 {resumeData.about.heading}
               </h2>
+              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
             </motion.div>
 
             <AboutEditor />
@@ -180,14 +181,15 @@ export function PortfolioClient() {
           className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-24 overflow-x-clip"
         >
           <ProjectsGridBg />
-          <div className="relative z-10 mx-auto w-[90%] max-w-[1280px]">
-            <motion.div {...slideLeft(0)} className="mb-12">
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
+            <motion.div {...slideLeft(0)} className="mb-10">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
                 02 / Work
               </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4vw,3.5rem)] font-extrabold leading-[1.08] heading-gradient">
+              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
                 Projects
               </h2>
+              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
             </motion.div>
 
             <ProjectsLaptops />
@@ -200,14 +202,15 @@ export function PortfolioClient() {
           className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <SkillsGalaxyBg />
-          <div className="relative z-10 mx-auto w-[90%] max-w-[1160px]">
-            <motion.div {...slideLeft(0)} className="mb-8 text-center">
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
+            <motion.div {...slideLeft(0)} className="mb-10">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
                 03 / Capabilities
               </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4vw,3.5rem)] font-extrabold leading-[1.08] heading-gradient">
+              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
                 Skills
               </h2>
+              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
             </motion.div>
 
             <SkillsPhone />
@@ -220,14 +223,15 @@ export function PortfolioClient() {
           className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <InternshipStreamsBg />
-          <div className="relative z-10 mx-auto w-[90%] max-w-[1200px]">
-            <motion.div {...slideLeft(0)} className="mb-8">
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
+            <motion.div {...slideLeft(0)} className="mb-10">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
                 04 / Experience
               </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4vw,3.5rem)] font-extrabold leading-[1.08] heading-gradient">
+              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
                 Internship
               </h2>
+              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
             </motion.div>
 
             <InternshipIdCard />
@@ -240,14 +244,15 @@ export function PortfolioClient() {
           className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <EducationPlanesBg />
-          <div className="relative z-10 mx-auto w-[90%] max-w-[1360px]">
-            <motion.div {...slideLeft(0)} className="mb-12">
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
+            <motion.div {...slideLeft(0)} className="mb-10">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-violet">
                 05 / Academics
               </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4vw,3.5rem)] font-extrabold leading-[1.08] heading-gradient">
+              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
                 Education
               </h2>
+              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
             </motion.div>
 
             <EducationMetro />
@@ -260,14 +265,15 @@ export function PortfolioClient() {
           className="relative scroll-mt-20 min-h-screen flex flex-col justify-center py-16 sm:py-20 overflow-x-clip"
         >
           <ContactRipplesBg />
-          <div className="relative z-10 mx-auto w-[90%] max-w-[1160px]">
-            <motion.div {...slideLeft(0)} className="mb-8 text-center">
+          <div className="relative z-10 mx-auto w-[90%] max-w-[1400px]">
+            <motion.div {...slideLeft(0)} className="mb-10">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue">
                 06 / Contact
               </p>
-              <h2 className="mt-2 text-[clamp(2.4rem,4vw,3.5rem)] font-extrabold leading-[1.08] heading-gradient">
+              <h2 className="mt-2 text-[clamp(3rem,4.5vw,4.5rem)] font-extrabold leading-[1.06] heading-gradient">
                 Contact
               </h2>
+              <div className="mt-3 h-1.5 w-24 rounded-full bg-gradient-to-r from-violet to-blue" />
             </motion.div>
 
             <ContactChat />

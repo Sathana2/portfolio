@@ -22,6 +22,15 @@ export const resumeData = {
   },
   projects: [
     {
+      id: "gk-journeys",
+      title: "GK Journeys Travel Website",
+      url: "https://www.gkjourneys.com",
+      description:
+        "Website for a Mysuru travel agency with destination pages, trip-planner enquiry, WhatsApp and call options and SEO.",
+      tags: ["Next.js", "SEO"],
+      screenshot: "/gk.png",
+    },
+    {
       id: "school-uniform-platform",
       title: "School Uniform Management Platform",
       url: "https://school.evenvibe.in",
@@ -38,15 +47,6 @@ export const resumeData = {
         "Business website for a uniform manufacturer with product collections, client showcase, quote requests, WhatsApp contact and SEO.",
       tags: ["Next.js", "SEO"],
       screenshot: "/evenvibe.png",
-    },
-    {
-      id: "gk-journeys",
-      title: "GK Journeys Travel Website",
-      url: "https://www.gkjourneys.com",
-      description:
-        "Website for a Mysuru travel agency with destination pages, trip-planner enquiry, WhatsApp and call options and SEO.",
-      tags: ["Next.js", "SEO"],
-      screenshot: "/gk.png",
     },
   ],
   skills: [
