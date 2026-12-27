@@ -320,7 +320,7 @@ export function PortfolioClient() {
                 </a>
 
                 <a
-                  href={resumeData.buttons.resumeHref}
+                  href="/resume.pdf"
                   download="Sathana_Sri_R_Resume.pdf"
                   className="glass-card inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[1.1rem] font-semibold text-ink transition-colors hover:border-blue/60"
                 >
